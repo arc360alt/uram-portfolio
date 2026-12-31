@@ -1,0 +1,7 @@
+{
+  "buildCommand": "bun run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/pronouns", "destination": "https://www.pronouns.sbs/api/users/uram" }
+  ]
+}

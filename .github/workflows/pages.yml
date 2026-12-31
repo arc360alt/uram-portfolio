@@ -1,0 +1,66 @@
+# Builds the site and puts the result on the gh-pages branch.
+# First time only: Settings > Pages > Deploy from a branch > gh-pages, / (root).
+name: Build site
+
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    # Every 6 hours, to pick up pronouns.sbs edits (GitHub Pages can't fetch them live).
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the gh-pages branch with the built-in token
+  pages: write # ask Pages to deploy it
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - run: bun install --frozen-lockfile
+
+      - name: Fetch the latest profile and GitHub data
+        # If a source is down, build with the snapshot committed in the repo.
+        continue-on-error: true
+        run: bun run sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - run: bun run build
+        env:
+          VITE_STATIC_PROFILE: "true"
+
+      - name: Publish to gh-pages
+        run: |
+          touch dist/.nojekyll
+          # Keep the custom domain file GitHub adds when one is set in Settings.
+          if git fetch --depth=1 origin gh-pages && git cat-file -e FETCH_HEAD:CNAME; then
+            git show FETCH_HEAD:CNAME > dist/CNAME
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Commit dist/ on its own, with no history, so old builds don't pile up in the repo.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/gh-pages-index"
+          git --work-tree=dist add --all --force
+          commit=$(git commit-tree "$(git write-tree)" -m "Deploy ${GITHUB_SHA::7}")
+          git push --force origin "$commit:refs/heads/gh-pages"
+
+      - name: Ask GitHub Pages to deploy
+        # Pushes made with the built-in token don't start a Pages build by themselves.
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" ||
+            echo "::warning::Couldn't start a Pages deploy. If Pages isn't set up yet, go to Settings > Pages and deploy from the gh-pages branch."
+        env:
+          GH_TOKEN: ${{ github.token }}

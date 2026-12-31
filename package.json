@@ -1,0 +1,26 @@
+{
+  "name": "uram-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "sync": "bun scripts/sync.ts",
+    "theme": "bun scripts/theme.ts",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.1",
+    "@fontsource-variable/unbounded": "^6.0.2",
+    "@material/web": "^2.5.0",
+    "@mdi/js": "^7.4.47"
+  },
+  "devDependencies": {
+    "@material/material-color-utilities": "^0.4.0",
+    "@types/bun": "^1.5.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
