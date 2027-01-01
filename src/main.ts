@@ -35,7 +35,7 @@ function renderProfile() {
   $("name").textContent = p.display_name;
   $("tagline").textContent = [`@${p.username}`, p.pronouns, p.occupation].filter(Boolean).join(", ");
   document.title = `${p.display_name} (@${p.username})`;
-  $("bio").replaceChildren(...bio(p.bio));
+  $("bio").replaceChildren(...bio(config.bio.trim() || p.bio));
   $("facts").replaceChildren(...facts(p));
 
   for (const id of ["hero-links", "foot-links"]) {
