@@ -7,7 +7,7 @@ import {
   cached, fetchContributions, fetchEvents, fetchProfile, fetchRepos, fetchUser,
   type GitHubEvent, type Profile, type Repo, type Snapshot,
 } from "./api";
-import { mdiGithub, mdiHeart, mdiMagnify, mdiOpenInNew, mdiWeb } from "@mdi/js";
+import { mdiGithub, mdiHeart, mdiMagnify, mdiOpenInNew, mdiPause, mdiPlay, mdiWeb } from "@mdi/js";
 import type { MdFilledButton } from "@material/web/button/filled-button.js";
 import type { MdOutlinedSelect } from "@material/web/select/outlined-select.js";
 import type { MdSwitch } from "@material/web/switch/switch.js";
@@ -294,7 +294,32 @@ function onRepos() {
   renderRepos();
 }
 
+/* ---------- background video ---------- */
+
+function setupVideo() {
+  const video = $<HTMLVideoElement>("sky");
+  const button = $("motion");
+  // Visitors who ask for less motion get the still frame until they press play.
+  let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let visible = true;
+  const sync = () => {
+    button.replaceChildren(icon(wanted ? mdiPause : mdiPlay));
+    button.setAttribute("aria-label", wanted ? "Pause background video" : "Play background video");
+    if (wanted && visible) {
+      video.play().catch((e: Error) => {
+        // Autoplay refused (battery saver, for example): offer the play button instead.
+        if (e.name === "NotAllowedError") { wanted = false; sync(); }
+      });
+    } else video.pause();
+  };
+  button.addEventListener("click", () => { wanted = !wanted; sync(); });
+  new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? true; sync(); }).observe(video);
+  sync();
+}
+
 /* ---------- start ---------- */
+
+setupVideo();
 
 controls.q.append(icon(mdiMagnify, "leading-icon"));
 renderProfile();

@@ -15,7 +15,10 @@
     <md-linear-progress id="loading" indeterminate aria-label="Loading live data"></md-linear-progress>
     <a class="skip" href="#main">Skip to content</a>
     <header class="hero" id="top">
-      <img class="sky" src="/src/assets/sky.webp" alt="Uranium's character, a black-furred figure with a glowing green visor and flannel shirt, floating in a green night sky" width="2544" height="1349" fetchpriority="high" />
+      <video class="sky" id="sky" poster="/src/assets/hero.webp" width="1920" height="1072" muted loop playsinline preload="none" aria-label="Uranium's character, a black-furred figure with a glowing green visor and flannel shirt, moving around in a green night sky">
+        <source src="/src/assets/hero-small.mp4" type="video/mp4" media="(max-width: 720px)" />
+        <source src="/src/assets/hero.mp4" type="video/mp4" />
+      </video>
       <nav aria-label="Sections">
         <md-text-button href="#about">About</md-text-button>
         <md-text-button href="#github">GitHub</md-text-button>
@@ -28,6 +31,7 @@
         <p id="latest"></p>
         <div class="buttons" id="hero-links"></div>
       </div>
+      <md-filled-tonal-icon-button id="motion" aria-label="Play background video"></md-filled-tonal-icon-button>
     </header>
 
     <main id="main">
