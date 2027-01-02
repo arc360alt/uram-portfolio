@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>uranium (@uram)</title>
+    <meta name="description" content="uranium, a software developer from Chicago. Projects, languages and live GitHub activity." />
+    <meta property="og:title" content="uranium (@uram)" />
+    <meta property="og:description" content="Software developer from Chicago. Projects, languages and live GitHub activity." />
+    <meta property="og:image" content="./og.jpg" />
+    <meta name="theme-color" content="#02170f" />
+    <link rel="icon" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-DkDcd-Gg.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B7z5jLqZ.css">
+  </head>
+  <body>
+    <md-linear-progress id="loading" indeterminate aria-label="Loading live data"></md-linear-progress>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hero" id="top">
+      <video class="sky" id="sky" poster="./assets/hero-0gnsA-Sd.webp" width="1920" height="1072" muted loop playsinline preload="none" aria-label="Uranium's character, a black-furred figure with a glowing green visor and flannel shirt, moving around in a green night sky">
+        <source src="./assets/hero-small-AaZlQcnR.mp4" type="video/mp4" media="(max-width: 720px)" />
+        <source src="./assets/hero-Cl3CV8Ob.mp4" type="video/mp4" />
+      </video>
+      <nav aria-label="Sections">
+        <md-text-button href="#about">About</md-text-button>
+        <md-text-button href="#github">GitHub</md-text-button>
+        <md-text-button href="#projects">Projects</md-text-button>
+        <md-text-button href="#setup">Setup</md-text-button>
+      </nav>
+      <div class="intro">
+        <h1 id="name">uranium</h1>
+        <p id="tagline"></p>
+        <p id="latest"></p>
+        <div class="buttons" id="hero-links"></div>
+      </div>
+      <md-filled-tonal-icon-button id="motion" aria-label="Play background video"></md-filled-tonal-icon-button>
+    </header>
+
+    <main id="main">
+      <section id="about" class="wrap about">
+        <img class="avatar" src="./assets/avatar-SOCe_jEc.webp" alt="Close-up of uranium's character grinning" width="512" height="512" loading="lazy" />
+        <div id="bio"></div>
+        <dl id="facts" class="card"></dl>
+      </section>
+
+      <div class="grin" aria-hidden="true"></div>
+
+      <section id="github" class="wrap">
+        <h2>On GitHub</h2>
+        <dl class="stats" id="stats"></dl>
+        <figure class="calendar card">
+          <div id="calendar"></div>
+          <figcaption>
+            <span id="day" aria-live="off"></span>
+            <span class="scale" aria-hidden="true">Less <i data-l="0"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
+          </figcaption>
+          <details><summary><md-ripple></md-ripple>Contributions by month</summary><table id="months"></table></details>
+        </figure>
+        <div class="split">
+          <div class="card">
+            <h3>What I build with</h3>
+            <p class="note">Repos by main language. Pick one to see the projects.</p>
+            <div id="languages"></div>
+          </div>
+          <div class="card">
+            <h3>Lately</h3>
+            <p class="note">My latest public activity.</p>
+            <ul id="events"></ul>
+          </div>
+        </div>
+        <div id="known"></div>
+      </section>
+
+      <section id="projects" class="wrap">
+        <h2>Projects</h2>
+        <form class="filters" id="filters">
+          <md-outlined-text-field id="q" type="search" label="Search projects" autocomplete="off"></md-outlined-text-field>
+          <md-outlined-select id="lang" label="Language" menu-positioning="popover"></md-outlined-select>
+          <md-outlined-select id="sort" label="Sort by" menu-positioning="popover">
+            <md-select-option value="pushed" selected><div slot="headline">Recently updated</div></md-select-option>
+            <md-select-option value="stars"><div slot="headline">Most stars</div></md-select-option>
+            <md-select-option value="name"><div slot="headline">Name</div></md-select-option>
+          </md-outlined-select>
+          <label class="toggle"><md-switch id="forks" aria-label="Include forks"></md-switch> Include forks</label>
+        </form>
+        <p class="note" id="count" role="status"></p>
+        <ul id="repos"></ul>
+        <md-filled-tonal-button id="more" type="button"></md-filled-tonal-button>
+      </section>
+
+      <section id="setup" class="flannel">
+        <div class="wrap">
+          <div class="monitor" aria-hidden="true"><img src="./assets/forest-C9rxACta.webp" alt="" width="1800" height="423" loading="lazy" /></div>
+          <div class="desk" id="desk"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="grin" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="buttons" id="foot-links"></div>
+        <p id="source" role="status"></p>
+      </div>
+    </footer>
+    <noscript><p class="wrap">This page needs JavaScript. My code is at <a href="https://github.com/arc360alt">github.com/arc360alt</a>.</p></noscript>
+  </body>
+</html>
